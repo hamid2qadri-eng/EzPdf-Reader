@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Clean crisp PDF page silhouette inside safe zone (30..78) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,26 C31.79,26 30,27.79 30,30 L30,78 C30,80.21 31.79,82 34,82 L74,82 C76.21,82 78,80.21 78,78 L78,40 L64,26 Z" />
+    <!-- Folded corner -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M64,26 L64,40 L78,40 Z" />
+    <!-- Crimson PDF ribbon bar -->
+    <path
+        android:fillColor="#DC2626"
+        android:pathData="M36,48 L72,48 L72,58 L36,58 Z" />
+    <!-- Subtle document lines -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M36,64 L68,64 L68,67 L36,67 Z M36,71 L60,71 L60,74 L36,74 Z" />
+</vector>

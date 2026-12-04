@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EzPDF Reader</string>
+
+    <!-- Home screen -->
+    <string name="home_headline">Fast, Private PDF Reading</string>
+    <string name="home_subtitle">Opens files directly from device storage without permissions or network access.</string>
+    <string name="action_open_pdf">Open PDF</string>
+    <string name="recent_files_heading">Recently Opened</string>
+    <string name="recent_files_empty">No recently opened PDF files yet.</string>
+    <string name="action_clear_recent">Clear</string>
+    <string name="recent_cleared">Recent list cleared.</string>
+    <string name="error_recent_unavailable">This file is no longer accessible. Please open it again.</string>
+
+    <!-- Viewer controls & menu -->
+    <string name="action_share">Share</string>
+    <string name="action_about">About</string>
+    <string name="action_close">Close</string>
+    <string name="action_zoom_in">Zoom In</string>
+    <string name="action_zoom_out">Zoom Out</string>
+    <string name="action_fit_width">Fit to Width</string>
+    <string name="action_fit_page">Fit to Page</string>
+    <string name="page_indicator_format">%1$d / %2$d</string>
+    <string name="pdf_page_desc">PDF document page</string>
+    <string name="share_pdf">Share PDF</string>
+
+    <!-- Friendly PDF errors -->
+    <string name="error_password_protected_pdf">This PDF is password-protected and cannot be opened.</string>
+    <string name="error_corrupted_pdf">Unable to open this file. It may be corrupted or not a valid PDF.</string>
+    <string name="error_empty_pdf">This PDF document is empty and contains no pages.</string>
+    <string name="error_share_failed">Unable to share this PDF file.</string>
+
+    <!-- About screen -->
+    <string name="about_title">About</string>
+    <string name="version_format">Version %1$s</string>
+    <string name="about_credits_text">Created by EzWebSol.com, personal use only. Copyright to EzWebSol.com. Email: info@ezwebsol.com\nContact: +92-333-865-7775.\nThis application never uses private records like Contacts, SMS, location etc.</string>
+    <string name="legal_section_heading">Legal &amp; Privacy</string>
+
+    <!-- Privacy Policy & License -->
+    <string name="privacy_policy_title">Privacy Policy</string>
+    <string name="privacy_policy_body">EzPDF Reader works 100% offline on your device.\n\n1. Zero Data Collection\nThis application does not collect, store, track, or transmit any personal data, usage analytics, or crash telemetry.\n\n2. No Sensitive Permissions\nEzPDF Reader never requests or accesses your Contacts, SMS, Call Logs, Camera, Microphone, or Location.\n\n3. Local Document Access Only\nPDF files are opened strictly on your device using Android\'s system file picker (Storage Access Framework) and are never uploaded to any server.\n\n4. Recent Files List\nThe optional recently opened list stores only file names and document URIs inside app-private storage, and you can clear it at any time.\n\nContact: info@ezwebsol.com | +92-333-865-7775</string>
+
+    <string name="license_title">License</string>
+    <string name="license_body">All rights reserved, Copyright EzWebSol.com. Personal use only.\n\nSecurity &amp; Integrity Notice:\nThis application contains no malware, spyware, adware, third-party trackers, hidden background services, or harmful code. All rendering is performed locally using Android\'s built-in PdfRenderer.</string>
+</resources>

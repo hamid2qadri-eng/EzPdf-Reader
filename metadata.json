@@ -1,0 +1,6 @@
+{
+  "name": "EzPDF Reader",
+  "description": "Complete Kotlin Android Studio project for EzPDF Reader with interactive device simulator, source explorer, and Google Play release guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
