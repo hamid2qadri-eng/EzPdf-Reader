@@ -25,6 +25,12 @@ const rawGitignore = import.meta.glob('/EzPDFReader/.gitignore', {
   eager: true,
 }) as Record<string, string>;
 
+const rawWorkflows = import.meta.glob('/EzPDFReader/.github/workflows/*.yml', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
 function classifyFile(relativePath: string): {
   category: ProjectCategory;
   language: ProjectFile['language'];
@@ -74,7 +80,11 @@ const CATEGORY_ORDER: Record<ProjectCategory, number> = {
 };
 
 export function getAndroidProjectFiles(): ProjectFile[] {
-  const merged: Record<string, string> = { ...rawFiles, ...rawGitignore };
+  const merged: Record<string, string> = {
+    ...rawFiles,
+    ...rawGitignore,
+    ...rawWorkflows,
+  };
 
   return Object.entries(merged)
     .map(([fullPath, content]) => {

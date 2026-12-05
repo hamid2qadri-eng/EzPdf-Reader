@@ -110,7 +110,7 @@ export const PlayStoreGuide: React.FC = () => {
         <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between gap-3">
             <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-              03. Build Signed AAB &amp; Release APK
+              03. Build APK &amp; Signed AAB
             </h3>
             <button
               type="button"
@@ -122,7 +122,7 @@ export const PlayStoreGuide: React.FC = () => {
             </button>
           </div>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            Release builds enable R8 code shrinking (<code className="font-mono text-xs">isMinifyEnabled = true</code>) and resource shrinking (<code className="font-mono text-xs">isShrinkResources = true</code>), keeping the final APK well under 5 MB.
+            In Android Studio, use <strong className="font-semibold text-slate-900 dark:text-slate-100">Build &gt; Build Bundle(s) / APK(s) &gt; Build APK(s)</strong> (or <strong className="font-semibold text-slate-900 dark:text-slate-100">Generate Signed Bundle / APK</strong> for release). No local Android Studio? Push the unzipped folder to GitHub to run the included <code className="font-mono text-xs">.github/workflows/build-apk.yml</code> cloud workflow and download the compiled <code className="font-mono text-xs">.apk</code> artifacts.
           </p>
           <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-3.5 font-mono text-xs leading-relaxed text-slate-100">
             {gradleBuildCmd}
