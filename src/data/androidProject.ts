@@ -7,6 +7,7 @@ export type ProjectCategory =
 
 export interface ProjectFile {
   path: string;
+  zipPath: string;
   name: string;
   category: ProjectCategory;
   language: 'kotlin' | 'xml' | 'gradle' | 'properties' | 'markdown' | 'text';
@@ -25,7 +26,7 @@ const rawGitignore = import.meta.glob('/EzPDFReader/.gitignore', {
   eager: true,
 }) as Record<string, string>;
 
-const rawWorkflows = import.meta.glob('/EzPDFReader/.github/workflows/*.yml', {
+const rawRootWorkflows = import.meta.glob('/.github/workflows/*.yml', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -80,28 +81,40 @@ const CATEGORY_ORDER: Record<ProjectCategory, number> = {
 };
 
 export function getAndroidProjectFiles(): ProjectFile[] {
-  const merged: Record<string, string> = {
-    ...rawFiles,
-    ...rawGitignore,
-    ...rawWorkflows,
-  };
-
-  return Object.entries(merged)
-    .map(([fullPath, content]) => {
+  const ezFiles: ProjectFile[] = Object.entries({ ...rawFiles, ...rawGitignore }).map(
+    ([fullPath, content]) => {
       const relativePath = fullPath.replace(/^\/EzPDFReader\//, '');
       const name = relativePath.split('/').pop() || relativePath;
       const { category, language } = classifyFile(relativePath);
       return {
         path: relativePath,
+        zipPath: `EzPDFReader/${relativePath}`,
         name,
         category,
         language,
         content,
       };
-    })
-    .sort((a, b) => {
-      const catDiff = CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category];
-      if (catDiff !== 0) return catDiff;
-      return a.path.localeCompare(b.path);
-    });
+    }
+  );
+
+  const workflowFiles: ProjectFile[] = Object.entries(rawRootWorkflows).map(
+    ([fullPath, content]) => {
+      const relativePath = fullPath.replace(/^\//, '');
+      const name = relativePath.split('/').pop() || relativePath;
+      return {
+        path: relativePath,
+        zipPath: relativePath,
+        name,
+        category: 'Gradle & Signing',
+        language: 'text',
+        content,
+      };
+    }
+  );
+
+  return [...ezFiles, ...workflowFiles].sort((a, b) => {
+    const catDiff = CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category];
+    if (catDiff !== 0) return catDiff;
+    return a.zipPath.localeCompare(b.zipPath);
+  });
 }

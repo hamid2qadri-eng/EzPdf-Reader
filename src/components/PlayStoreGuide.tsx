@@ -122,7 +122,7 @@ export const PlayStoreGuide: React.FC = () => {
             </button>
           </div>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-            In Android Studio, use <strong className="font-semibold text-slate-900 dark:text-slate-100">Build &gt; Build Bundle(s) / APK(s) &gt; Build APK(s)</strong> (or <strong className="font-semibold text-slate-900 dark:text-slate-100">Generate Signed Bundle / APK</strong> for release). No local Android Studio? Push the unzipped folder to GitHub to run the included <code className="font-mono text-xs">.github/workflows/build-apk.yml</code> cloud workflow and download the compiled <code className="font-mono text-xs">.apk</code> artifacts.
+            In Android Studio, use <strong className="font-semibold text-slate-900 dark:text-slate-100">Build &gt; Build Bundle(s) / APK(s) &gt; Build APK(s)</strong> (or <strong className="font-semibold text-slate-900 dark:text-slate-100">Generate Signed Bundle / APK</strong> for release). No local Android Studio? Push the repository to GitHub to run the root <code className="font-mono text-xs">.github/workflows/build-apk.yml</code> workflow (which builds inside <code className="font-mono text-xs">EzPDFReader/</code>) and download the compiled <code className="font-mono text-xs">.apk</code> artifacts.
           </p>
           <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-950 p-3.5 font-mono text-xs leading-relaxed text-slate-100">
             {gradleBuildCmd}

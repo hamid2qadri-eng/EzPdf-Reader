@@ -22,7 +22,7 @@ export default function App() {
 
   const handleDownloadZip = () => {
     const entries = projectFiles.map((f) => ({
-      path: `EzPDFReader/${f.path}`,
+      path: f.zipPath,
       content: f.content,
     }));
     const blob = createZipBlob(entries);

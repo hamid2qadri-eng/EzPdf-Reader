@@ -129,7 +129,7 @@ export const SourceExplorer: React.FC<SourceExplorerProps> = ({ files }) => {
               <div className="flex items-center justify-between gap-4 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
                 <div className="min-w-0">
                   <div className="truncate font-mono text-xs font-medium text-slate-900 dark:text-slate-100">
-                    EzPDFReader/{activeFile.path}
+                    {activeFile.zipPath}
                   </div>
                   <div className="mt-0.5 flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
                     <span>{activeFile.category}</span>
